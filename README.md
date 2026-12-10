@@ -1,6 +1,6 @@
 # Banking agent with automated risk review
 
-This is my build of Arcade and LangChain's [banking agents governance workshop](https://github.com/ArcadeAI/banking-agents-governance-workshop), with one addition of my own: **an automated risk review** that scores every loan before the agent decides it.
+This is my build of Arcade and LangChain's banking agent, with a key addition of my own: **an automated risk review** that scores every loan before the agent decides it.
 
 - **`LoanDesk_ReviewLoan`**, a new MCP tool, scores a loan from 0 to 100 on **loan amount** and **regional market**, adjusted by credit score, loan-to-revenue and years in business, then recommends `auto_approve`, `refer_to_human` or `recommend_decline`.
 - **The review recommends, the policy enforces, a human approves.** The tool is read-only, never returns the bank account number or tax ID, and its auto-approve ceiling matches the policy's $50,000 approval threshold.
@@ -12,11 +12,7 @@ Everything else in this repository is Arcade's workshop, unchanged; its original
 
 ---
 
-# Deep Agents Loan Desk with Arcade
-
-> **Two sessions in December 2026:** this is the Arcade + LangChain version of *Building & Governing Banking Agents*, with LangChain Deep Agents and LangSmith. It runs as a two-hour virtual workshop on December 9 ([run of show](./docs/virtual-2-hours.md)) and as a 90-minute session at AI Summit NYC on December 10 ([run of show](./docs/nyc-90-minutes.md)). Both use the same code and the same [pre-work](./docs/pre-work.md). The `arcade-only` branch has the same workshop without LangChain.
->
-> **Attending the workshop?** Everything you do on the day is in the attendee portal at https://workshop.arcade.dev; the pages under [`docs/modules/`](./docs/modules/00-setup.md) only say which portal steps cover each block. The Quickstart below is for running the whole thing yourself, after the day.
+# Agentic Loan Desk 
 
 A loan officer asks a LangChain Deep Agent, in plain language, to approve a $95K loan for a second bakery location. The agent searches the loan book, reads the request and calls the approval tool as her. Arcade sends that call to this app's control plane before it runs, and the control plane refuses it: $95K is over her $50K approval authority. The refusal tells the agent how to escalate, the request reaches the one approver with enough authority in Slack, and once he approves, her retry goes through and the agent emails the borrower the outcome from her own Gmail. You get a decision the model could not talk its way around, with an audit row for every step on a live panel.
 
