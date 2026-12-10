@@ -1,8 +1,6 @@
 # Contributing
 
-This repo is a workshop: a LangChain Deep Agent on a loan desk, governed through Arcade.
-Fixes that make the workshop easier to follow are the most useful contribution, from
-a step that did not work as written to a confusing error to a doc that names the wrong file.
+This repo is a LangChain Deep Agent on a loan desk, governed through Arcade.
 
 ## Reporting a problem
 
