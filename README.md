@@ -1,3 +1,17 @@
+# Banking agent with automated risk review
+
+This is my build of Arcade and LangChain's [banking agents governance workshop](https://github.com/ArcadeAI/banking-agents-governance-workshop), with one addition of my own: **an automated risk review** that scores every loan before the agent decides it.
+
+- **`LoanDesk_ReviewLoan`**, a new MCP tool, scores a loan from 0 to 100 on **loan amount** and **regional market**, adjusted by credit score, loan-to-revenue and years in business, then recommends `auto_approve`, `refer_to_human` or `recommend_decline`.
+- **The review recommends, the policy enforces, a human approves.** The tool is read-only, never returns the bank account number or tax ID, and its auto-approve ceiling matches the policy's $50,000 approval threshold.
+- **The agent runs it before every approve or deny** and reports the score and its main drivers.
+
+Details, scoring tables and results on the workshop's loan book: [`mcp/RISK_REVIEW.md`](mcp/RISK_REVIEW.md). Code: `mcp/loan_desk/risk_*.py`, with 20 tests in `mcp/tests/risk/`.
+
+Everything else in this repository is Arcade's workshop, unchanged; its original README follows.
+
+---
+
 # Deep Agents Loan Desk with Arcade
 
 > **Two sessions in December 2026:** this is the Arcade + LangChain version of *Building & Governing Banking Agents*, with LangChain Deep Agents and LangSmith. It runs as a two-hour virtual workshop on December 9 ([run of show](./docs/virtual-2-hours.md)) and as a 90-minute session at AI Summit NYC on December 10 ([run of show](./docs/nyc-90-minutes.md)). Both use the same code and the same [pre-work](./docs/pre-work.md). The `arcade-only` branch has the same workshop without LangChain.
